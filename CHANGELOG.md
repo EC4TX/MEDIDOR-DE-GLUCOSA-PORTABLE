@@ -2,7 +2,7 @@
 
 ## 1.3.0 (2026-12-01)
 
-- Busqueda de redes WiFi
+- Entornos gráficos nuevos
 - Archivo: `medidor-glucosa-v1.3.0.fw`
 - SHA-256: `1fcf6e6443c10419a72ccab3556716288d167c5759b78dd4b20870e1237cec2a`
 
