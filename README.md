@@ -160,7 +160,7 @@ De noche baja el brillo, el LED se apaga si todo va bien y no suenan los avisos 
 
 ## Licencia
 
-**Puedes usarlo, copiarlo y modificarlo, pero siempre nombrando al autor:** "Medidor de glucosa doméstico" por **Raúl Ortega Bravo ©2026**. Detalles en [LICENSE](LICENSE):
+**Puedes usarlo, copiarlo pero siempre nombrando al autor:** "Medidor de glucosa doméstico" por **Raúl Ortega Bravo ©2026**. Detalles en [LICENSE](LICENSE):
 
 - Firmware compilado, documentación e imágenes: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) (atribución obligatoria).
 - Cargador: MIT, que obliga a conservar el aviso de copyright con el nombre del autor.
