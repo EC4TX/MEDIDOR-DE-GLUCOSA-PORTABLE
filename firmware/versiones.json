@@ -7,7 +7,7 @@
       "fecha": "2026-12-01",
       "archivo": "medidor-glucosa-v1.3.0.fw",
       "sha256": "1fcf6e6443c10419a72ccab3556716288d167c5759b78dd4b20870e1237cec2a",
-      "notas": "Busqueda de redes WiFi"
+      "notas": "Se añaden entornos nuevos"
     },
     {
       "version": "1.1.0",
