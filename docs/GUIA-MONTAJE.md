@@ -31,7 +31,7 @@ El medidor no se conecta al sensor. Lee el último dato de la nube de Abbott a t
 
 | Cantidad | Pieza | Notas |
 |---|---|---|
-| 1 | Placa **ESP32-32E de 2,8"** (LCDwiki **E32R28T**) | Pantalla táctil ILI9341 de 320×240 ya montada. Se compra como "2.8 inch ESP32-32E display" o "Cheap Yellow Display 2.8". |
+| 1 | Placa **ESP32-32E de 2,8"** (LCDwiki **E32R28T**) **o de 4,0"** (LCDwiki **E32R40T** / Freenove **FNK0103**) | La de 2,8" se compra como "2.8 inch ESP32-32E display" o "Cheap Yellow Display 2.8". La de 4,0" pone por detrás "4.0\" LCD Display ESP32-32E 320x480". Las dos valen; solo cambia el firmware. |
 | 1 | Cable USB de **datos** | Del conector que traiga tu placa. Ojo: algunos cables solo cargan. |
 | 1 | Cargador de móvil de 5 V / 1 A | Para dejarlo enchufado en casa. |
 | 1 | Altavoz pequeño de 8 Ω, 0,5–1 W (opcional) | Con conector de 2 pines de 1,25 mm para el puerto `SPEAK`. Muchas placas lo traen en la caja. |
@@ -102,9 +102,11 @@ En Mac y Linux normalmente no hace falta nada. En Linux, si da error de permisos
 
    ![Ventana del cargador](img/03-cargador.png)
 
-   1. **Puerto USB**: elige el de la placa (sale primero y pone CH340 o CP210x). Si no sale ninguno, el cargador te dice qué driver instalar. Pulsa **Actualizar** después de enchufarla.
-   2. **Archivo .fw**: pulsa **Examinar...** y elige el firmware de la carpeta `firmware/`.
-   3. El cargador comprueba el archivo y debe salir todo en **verde**:
+   1. **Tu placa**: elige la de 2,8" o la de 4,0" (mira lo que pone por detrás). El cargador busca solo en `firmware/` el firmware más nuevo para esa placa.
+   2. **Puerto USB**: elige el de la placa (sale primero y pone CH340 o CP210x). Si no sale ninguno, el cargador te dice qué driver instalar. Pulsa **Actualizar** después de enchufarla.
+   3. **Archivo .fw**: ya sale relleno. Si no, pulsa **Examinar...** y elige en `firmware/` el que termina en `-placa28.fw` (2,8") o `-placa40.fw` (4,0").
+   4. El cargador comprueba el archivo y debe salir todo en **verde**:
+      - que es para **tu placa** (si no lo es, no deja cargarlo),
       - que su **SHA-256** coincide con el publicado en `SHA256SUMS.txt`,
       - que cada trozo del firmware coincide con su SHA-256,
       - y que el binario es para un ESP32 y no está dañado.
@@ -122,11 +124,12 @@ El cargador apunta cada carga (fecha, versión, MAC de la placa y SHA-256) en el
 
 ```
 python cargador_glucosa.py --listar-puertos
-python cargador_glucosa.py --archivo ..\firmware\medidor-glucosa-v1.1.0.fw --solo-verificar
-python cargador_glucosa.py --puerto COM3 --archivo ..\firmware\medidor-glucosa-v1.1.0.fw
+python cargador_glucosa.py --placa 4.0 --solo-verificar
+python cargador_glucosa.py --placa 4.0 --puerto COM3
+python cargador_glucosa.py --placa 2.8 --puerto COM3 --archivo ..\firmware\medidor-glucosa-v1.5.0-placa28.fw
 ```
 
-Otras opciones: `--sha256 CODIGO` para comprobar contra un SHA-256 concreto, `--baudios 115200` si la carga falla y `--borrar-ajustes`.
+`--placa` es `2.8` o `4.0`. Sin `--archivo`, usa el firmware más nuevo para esa placa. Otras opciones: `--sha256 CODIGO` para comprobar contra un SHA-256 concreto, `--baudios 115200` si la carga falla y `--borrar-ajustes`.
 
 ---
 
@@ -162,7 +165,7 @@ Con la placa encendida en modo ajustes verás esto (el LED se pone morado):
    | Correo / Contraseña | Los de la **cuenta seguidora** del paso 4. |
    | Límites | Baja urgente, baja, fin del objetivo y alta, en mg/dL. Por defecto 55, 70, 180 y 250. |
    | Noche y brillo | Horas en las que baja el brillo y no pita por "alta" ni "sin datos". |
-   | Diseño | Cómo quieres ver la pantalla (ver paso 7). |
+   | Diseño y diseño de noche | Cómo quieres ver la pantalla de día y de noche (ver paso 7). |
    | Versión de LibreLinkUp | Déjala como está salvo que la pantalla diga "Error 403". |
 
 4. Pulsa **Guardar y reiniciar**. La placa se conecta a tu WiFi y en uno o dos minutos aparece tu glucosa.
@@ -189,11 +192,17 @@ Si te equivocas, mantén pulsada la pantalla 3 segundos para volver a esta pági
 | **Un toque con la alarma sonando** | Silencia 30 minutos (10 si es baja urgente). Otro toque quita el silencio. |
 | **Mantener 3 segundos** (pantalla o botón BOOT) | Modo ajustes. |
 
-### Los 7 diseños
+### Los 16 diseños
 
-![Los siete diseños](img/09-disenos.png)
+![Diseños 0 a F](img/09-disenos.png)
 
-De izquierda a derecha y de arriba abajo: **Original**, **A Anillo**, **B Fondo de color**, **C Gráfica grande**, **D Velocímetro**, **E Panel de datos** y **F Noche**. El diseño elegido se recuerda aunque desenchufes la placa. Si en ajustes eliges "De noche: usar el diseño F", cambia solo a F por la noche.
+![Diseños G a J](img/10-disenos-nuevos.png)
+
+![Diseño K, reloj de agujas](img/11-reloj-agujas.png)
+
+![Diseños L a O](img/12-disenos-L-O.png)
+
+De izquierda a derecha y de arriba abajo, en la primera imagen: **Original**, **A Anillo**, **B Fondo de color**, **C Gráfica grande**, **D Velocímetro**, **E Panel de datos** y **F Noche**. En la segunda imagen, **G Termómetro**, **H Reloj**, **I Semáforo** y **J Matriz LED**. En la tercera, **K Reloj de agujas**. En la cuarta, **L Barras**, **M Terminal retro**, **N Cara** y **O Neón**. El diseño elegido se recuerda aunque desenchufes la placa. En ajustes puedes elegir un **diseño de noche** (cualquiera de los 16), que se pone solo en las horas de noche. La luz baja sola de noche con todos.
 
 ### Qué significan los colores y pitidos
 
@@ -220,7 +229,7 @@ Las bajas suenan siempre, también de noche.
 | "Failed to connect" o se queda en "Connecting..." | Mantén pulsado **BOOT** en la placa al empezar la carga, o baja la velocidad a 115200. |
 | "Could not open port" | Cierra Arduino IDE o el monitor serie, y comprueba el número COM. |
 | No aparece ningún puerto | Prueba otro cable USB e instala el driver CH340 o CP210x (paso 1.2). |
-| Pantalla en blanco, negra o con colores raros | Este firmware es solo para la placa E32R28T de 2,8". Comprueba el modelo. |
+| Pantalla en blanco, negra o con colores raros | Comprueba que cargaste el firmware de tu placa: `-placa28.fw` para la de 2,8" y `-placa40.fw` para la de 4,0". |
 | "Email o clave incorrectos" | Entra en la app LibreLinkUp con esa cuenta para comprobarla. |
 | "Error 403: sube LLU_VERSION" | En ajustes, pon la versión actual de la app LibreLinkUp (la ves en la tienda de apps). |
 | "Sin conexion: acepta invitacion" | Acepta la invitación en la app LibreLinkUp (paso 4.3). |

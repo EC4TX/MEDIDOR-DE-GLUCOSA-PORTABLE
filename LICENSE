@@ -5,7 +5,7 @@ Copyright (c) 2026 Raúl Ortega Bravo. Todos los derechos de autoría reservados
 CONDICIÓN PRINCIPAL: CITAR AL AUTOR
 ======================================================================
 
-Puedes usar, copiar y compartir cualquier parte de este
+Puedes usar, copiar, modificar y compartir cualquier parte de este
 proyecto (firmware, cargador, documentación e imágenes), también en
 proyectos derivados, SIEMPRE QUE NOMBRES AL AUTOR de forma visible:
 
@@ -14,7 +14,8 @@ proyectos derivados, SIEMPRE QUE NOMBRES AL AUTOR de forma visible:
 
 La mención debe aparecer:
   - en la documentación o el README de tu proyecto, y
-  - en cualquier página, publicación o producto donde uses este trabajo.
+  - en cualquier página, publicación o producto donde uses este trabajo,
+indicando además si has hecho cambios.
 
 No puedes presentar este trabajo, ni partes de él, como tuyo, ni quitar
 el nombre del autor que aparece en las pantallas del firmware, en la

@@ -1,8 +1,8 @@
-# Medidor de glucosa doméstico (ESP32 + pantalla a color) Raúl Ortega Bravo (c) 2026
+# Medidor de glucosa doméstico (ESP32 + pantalla a color)
 
 Pantalla para casa que muestra la glucosa de un sensor **FreeStyle Libre 2** casi en tiempo real. Lee el último valor de **LibreLinkUp** por WiFi y lo enseña en grande, con la flecha de tendencia, la gráfica de las últimas 3 horas, LED de color y pitidos cuando la glucosa está baja o alta.
 
-![Los siete diseños de pantalla](docs/img/09-disenos.png)
+![Algunos de los 16 diseños de pantalla](docs/img/09-disenos.png)
 
 📘 **[Guía paso a paso de montaje, con imágenes](docs/GUIA-MONTAJE.md)**: desde la caja de la placa hasta ver tu glucosa.
 
@@ -21,11 +21,11 @@ El ESP32 entra en LibreLinkUp con una **cuenta seguidora** (no la tuya principal
 
 | Pieza | Detalle |
 |---|---|
-| Placa | ESP32-32E con pantalla de 2,8" (LCDwiki **E32R28T**): ILI9341 240×320, táctil resistivo XPT2046, LED RGB y salida de altavoz. Es una de las placas tipo "Cheap Yellow Display" (CYD). |
+| Placa (una de estas dos) | **2,8"**: ESP32-32E 240×320 (LCDwiki **E32R28T**), ILI9341.<br>**4,0"**: ESP32-32E 320×480 (LCDwiki **E32R40T**, también vendida como **Freenove FNK0103**), ST7796.<br>Las dos traen táctil resistivo XPT2046, LED RGB y salida de altavoz. Son placas tipo "Cheap Yellow Display" (CYD). |
 | Altavoz (opcional) | Pequeño altavoz de 8 Ω en el conector `SPEAK` |
 | Alimentación | Cable USB de datos y cargador de móvil de 5 V |
 
-No hace falta soldar nada. El firmware está hecho **solo para esta placa** (E32R28T de 2,8"); en otras placas "CYD" parecidas puede no verse bien o no funcionar.
+No hace falta soldar nada. Hay un firmware para cada placa: el que termina en `-placa28.fw` es para la de 2,8" y el que termina en `-placa40.fw`, para la de 4,0". Mira lo que pone por detrás de tu placa. En otras placas "CYD" parecidas puede no verse bien o no funcionar.
 
 ## Instalación
 
@@ -37,7 +37,7 @@ La explicación completa, con imágenes, está en la **[guía de montaje](docs/G
 2. Descarga este repositorio (**Code → Download ZIP**) y descomprímelo.
 3. La primera vez, instala lo que necesita el cargador: doble clic en `cargador/instalar.bat` (o `pip install -r cargador/requirements.txt`).
 4. Conecta la placa y abre `cargador/cargar.bat` (o `python cargador/cargador_glucosa.py`).
-5. Elige el puerto y el archivo `firmware/medidor-glucosa-vX.Y.Z.fw` con la versión más alta, y pulsa **CARGAR FIRMWARE**.
+5. Elige **tu placa** (2,8" o 4,0"): el cargador busca solo el firmware más nuevo para ella. Elige el puerto y pulsa **CARGAR FIRMWARE**.
 
 ![Ventana del cargador](docs/img/03-cargador.png)
 
@@ -48,7 +48,8 @@ El cargador:
 - Carga con `esptool` y la placa confirma cada parte con su propio hash.
 - **Conserva tus ajustes** al actualizar (salvo que marques *Borrar ajustes guardados*).
 - Guarda un historial de cargas (fecha, versión, MAC de la placa) en `medidor_glucosa_historial.csv`, en tu carpeta de usuario.
-- También funciona sin ventana: `python cargador_glucosa.py --puerto COM3 --archivo firmware/medidor-glucosa-v1.1.0.fw`.
+- No deja cargar el firmware de una placa en la otra.
+- También funciona sin ventana: `python cargador_glucosa.py --placa 4.0 --puerto COM3` (carga el más nuevo para esa placa).
 
 Para no instalar Python, `cargador/crear_exe.bat` genera un `cargador_glucosa.exe` con PyInstaller.
 
@@ -75,7 +76,7 @@ La primera vez (o cuando quieras cambiar algo) el medidor entra en **modo ajuste
    - **Cuenta seguidora** de LibreLinkUp (correo y contraseña)
    - **Límites** en mg/dL: baja urgente, baja, fin del rango objetivo y alta
    - **Noche y brillo**: horas de noche y brillo de día y de noche
-   - **Diseño** de pantalla y si de noche se usa el diseño F
+   - **Diseño** de pantalla y **diseño de noche** (cualquiera de los 16)
    - **Batería**: tensión y estado actuales, y si se muestra o no el icono
    - **Avanzado**: versión de LibreLinkUp (cámbiala solo si sale "Error 403")
 
@@ -91,7 +92,7 @@ Todo se guarda en la memoria de la placa y no se pierde al desenchufarla. Si dej
 | **Toque corto** con alarma sonando | Silencia 30 minutos (10 si es baja urgente). Otro toque quita el silencio. |
 | **Mantener pulsada 3 s** la pantalla o el botón **BOOT** | Entra en modo ajustes. |
 
-### Los 7 diseños
+### Los 16 diseños
 
 | | Nombre | Qué muestra |
 |---|---|---|
@@ -102,8 +103,23 @@ Todo se guarda en la memoria de la placa y no se pierde al desenchufarla. Si dej
 | D | Velocímetro | Aguja sobre una esfera de 40 a 400 mg/dL |
 | E | Panel de datos | % en rango, cambio en 5 min, media, mínimo y máximo de 3 h |
 | F | Noche | Número tenue en ámbar, para no molestar a oscuras |
+| G | Termómetro | Columna que sube con la glucosa, con las marcas de los límites |
+| H | Reloj | La hora en grande y la glucosa debajo |
+| I | Semáforo | Rojo, verde o amarillo según el estado, con el número debajo |
+| J | Matriz LED | Número de puntos tipo panel LED y gráfica de 3 h |
+| K | Reloj de agujas | Reloj analógico con el aro del color del estado y la glucosa al lado |
+| L | Barras | Glucosa arriba y barras de las últimas 3 h con las líneas de los límites |
+| M | Terminal retro | Estilo pantalla de ordenador antiguo: tendencia, cambio, % en rango y mín/máx |
+| N | Cara | Una cara que cambia según el estado, con el número al lado |
+| O | Neón | Número tipo tubo de neón y la curva de las últimas horas |
 
-Si en ajustes eliges *"De noche: usar el diseño F"*, cambia solo a F en las horas de noche.
+![Diseños G, H, I y J](docs/img/10-disenos-nuevos.png)
+
+![Diseño K, reloj de agujas](docs/img/11-reloj-agujas.png)
+
+![Diseños L, M, N y O](docs/img/12-disenos-L-O.png)
+
+En ajustes puedes elegir un **diseño de noche** distinto (cualquiera de los 16): en las horas de noche cambia solo a ese. La luz baja sola de noche con todos los diseños.
 
 ### Batería
 
@@ -136,7 +152,7 @@ De noche baja el brillo, el LED se apaga si todo va bien y no suenan los avisos 
 | El cargador no ve la placa | Otro cable USB (muchos solo cargan) e instala el driver CH340. |
 | "Failed to connect" al cargar | Mantén pulsado BOOT al empezar, o baja la velocidad a 115200. |
 | El SHA-256 no coincide | El `.fw` está dañado o no es el oficial. Descárgalo otra vez. No lo cargues. |
-| Pantalla en blanco o con colores raros | El firmware es solo para la placa E32R28T de 2,8". |
+| Pantalla en blanco o con colores raros | Comprueba que has elegido bien la placa (2,8" o 4,0") en el cargador. |
 | "Email o clave incorrectos" | Comprueba la cuenta seguidora entrando en la app LibreLinkUp. |
 | "Error 403: sube LLU_VERSION" | Pon en ajustes la versión actual de la app LibreLinkUp. |
 | "Sin conexion: acepta invitacion" | Acepta la invitación y las condiciones en la app LibreLinkUp. |
@@ -160,7 +176,7 @@ De noche baja el brillo, el LED se apaga si todo va bien y no suenan los avisos 
 
 ## Licencia
 
-**Puedes usarlo, copiarlo pero siempre nombrando al autor:** "Medidor de glucosa doméstico" por **Raúl Ortega Bravo ©2026**. Detalles en [LICENSE](LICENSE):
+**Puedes usarlo, copiarlo y modificarlo, pero siempre nombrando al autor:** "Medidor de glucosa doméstico" por **Raúl Ortega Bravo ©2026**. Detalles en [LICENSE](LICENSE):
 
 - Firmware compilado, documentación e imágenes: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) (atribución obligatoria).
 - Cargador: MIT, que obliga a conservar el aviso de copyright con el nombre del autor.
