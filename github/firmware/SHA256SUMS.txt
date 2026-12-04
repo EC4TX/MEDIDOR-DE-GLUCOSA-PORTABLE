@@ -1,0 +1,2 @@
+a378964972de49aa6cb5b0407b26d0f844ff1dc1dcb310646fde2de23974fe60  medidor-glucosa-v1.5.0-placa40.fw
+349c0d737e170f044cd420dee76ad217ce0e570b7e246cc6a3001b01decd4f9e  medidor-glucosa-v1.5.0-placa28.fw

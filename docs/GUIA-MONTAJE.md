@@ -31,7 +31,7 @@ El medidor no se conecta al sensor. Lee el último dato de la nube de Abbott a t
 
 | Cantidad | Pieza | Notas |
 |---|---|---|
-| 1 | Placa **ESP32-32E de 2,8"** (LCDwiki **E32R28T**) **o de 4,0"** (LCDwiki **E32R40T** / Freenove **FNK0103**) | La de 2,8" se compra como "2.8 inch ESP32-32E display" o "Cheap Yellow Display 2.8". La de 4,0" pone por detrás "4.0\" LCD Display ESP32-32E 320x480". Las dos valen; solo cambia el firmware. Placa de 2,8" E32R28T  https://www.amazon.es/dp/B0FFZ32T3D?ref_=ppx_hzsearch_conn_dt_b_fed_asin_title_3  Placa 4" E32R40T  https://www.amazon.es/dp/B0FFZ599FJ?ref_=ppx_hzsearch_conn_dt_b_fed_asin_title_1|
+| 1 | Placa **ESP32-32E de 2,8"** (LCDwiki **E32R28T**) **o de 4,0"** (LCDwiki **E32R40T** / Freenove **FNK0103**) | La de 2,8" se compra como "2.8 inch ESP32-32E display" o "Cheap Yellow Display 2.8". La de 4,0" pone por detrás "4.0\" LCD Display ESP32-32E 320x480". Las dos valen; solo cambia el firmware. |
 | 1 | Cable USB de **datos** | Del conector que traiga tu placa. Ojo: algunos cables solo cargan. |
 | 1 | Cargador de móvil de 5 V / 1 A | Para dejarlo enchufado en casa. |
 | 1 | Altavoz pequeño de 8 Ω, 0,5–1 W (opcional) | Con conector de 2 pines de 1,25 mm para el puerto `SPEAK`. Muchas placas lo traen en la caja. |

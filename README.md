@@ -33,8 +33,11 @@ Este repositorio **no incluye el código fuente**: se publica el firmware ya com
 
 La explicación completa, con imágenes, está en la **[guía de montaje](docs/GUIA-MONTAJE.md)**. En resumen:
 
-1. Conecta la placa y abre `cargador/cargar.bat`.
-2. Elige **tu placa** (2,8" o 4,0"): el cargador busca solo el firmware más nuevo para ella. Elige el puerto y pulsa **CARGAR FIRMWARE**.
+1. Instala **Python** (3.10 o más nuevo; en Windows 7, Python 3.8.10) y el **driver USB** de la placa (CH340, en Windows 7 es obligatorio).
+2. Descarga este repositorio (**Code → Download ZIP**) y descomprímelo.
+3. La primera vez, instala lo que necesita el cargador: doble clic en `cargador/instalar.bat` (o `pip install -r cargador/requirements.txt`).
+4. Conecta la placa y abre `cargador/cargar.bat` (o `python cargador/cargador_glucosa.py`).
+5. Elige **tu placa** (2,8" o 4,0"): el cargador busca solo el firmware más nuevo para ella. Elige el puerto y pulsa **CARGAR FIRMWARE**.
 
 ![Ventana del cargador](docs/img/03-cargador.png)
 

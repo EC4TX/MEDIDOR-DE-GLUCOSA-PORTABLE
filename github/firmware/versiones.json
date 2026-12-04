@@ -1,0 +1,26 @@
+{
+  "producto": "medidor-glucosa",
+  "formato": 2,
+  "ultima": "1.5.0",
+  "versiones": [
+    {
+      "version": "1.5.0",
+      "fecha": "2026-12-04",
+      "notas": "Varias placas disponibles Placa de 2.8",
+      "archivos": [
+        {
+          "placa": "2.8",
+          "nombre_placa": "ESP32-32E 2,8\" (E32R28T)",
+          "archivo": "medidor-glucosa-v1.5.0-placa28.fw",
+          "sha256": "349c0d737e170f044cd420dee76ad217ce0e570b7e246cc6a3001b01decd4f9e"
+        },
+        {
+          "placa": "4.0",
+          "nombre_placa": "ESP32-32E 4,0\" (E32R40T / Freenove FNK0103)",
+          "archivo": "medidor-glucosa-v1.5.0-placa40.fw",
+          "sha256": "a378964972de49aa6cb5b0407b26d0f844ff1dc1dcb310646fde2de23974fe60"
+        }
+      ]
+    }
+  ]
+}
