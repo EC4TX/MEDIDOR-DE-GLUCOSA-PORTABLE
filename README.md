@@ -1,6 +1,6 @@
 # Medidor de glucosa doméstico (ESP32 + pantalla a color)
 
-Pantalla para casa que muestra la glucosa de un sensor **FreeStyle Libre 2** casi en tiempo real. Lee el último valor de **LibreLinkUp** por WiFi y lo enseña en grande, con la flecha de tendencia, la gráfica de las últimas 3 horas, LED de color y pitidos cuando la glucosa está baja o alta.
+Pantalla para casa que muestra la glucosa de un sensor **FreeStyle Libre 2** casi en tiempo real. Lee el último valor de **LibreLinkUp** por WiFi y lo enseña en grande, con la flecha de tendencia, la gráfica de las últimas horas (de 3 a 24, a elegir), LED de color y pitidos cuando la glucosa está baja o alta.
 
 ![Algunos de los 16 diseños de pantalla](docs/img/09-disenos.png)
 
@@ -23,6 +23,7 @@ El ESP32 entra en LibreLinkUp con una **cuenta seguidora** (no la tuya principal
 |---|---|
 | Placa (una de estas dos) | **2,8"**: ESP32-32E 240×320 (LCDwiki **E32R28T**), ILI9341.<br>**4,0"**: ESP32-32E 320×480 (LCDwiki **E32R40T**, también vendida como **Freenove FNK0103**), ST7796.<br>Las dos traen táctil resistivo XPT2046, LED RGB y salida de altavoz. Son placas tipo "Cheap Yellow Display" (CYD). |
 | Altavoz (opcional) | Pequeño altavoz de 8 Ω en el conector `SPEAK` |
+| microSD (opcional) | Hasta 32 GB, en FAT32. Guarda las lecturas para no perder la gráfica al apagar. |
 | Alimentación | Cable USB de datos y cargador de móvil de 5 V |
 
 No hace falta soldar nada. Hay un firmware para cada placa: el que termina en `-placa28.fw` es para la de 2,8" y el que termina en `-placa40.fw`, para la de 4,0". Mira lo que pone por detrás de tu placa. En otras placas "CYD" parecidas puede no verse bien o no funcionar.
@@ -55,6 +56,8 @@ Para no instalar Python, `cargador/crear_exe.bat` genera un `cargador_glucosa.ex
 
 ### Versiones
 
+- Versión actual: **1.6.0** (para las dos placas).
+
 - Cada versión publicada está en [`firmware/`](firmware/) con su SHA-256 y en [`CHANGELOG.md`](CHANGELOG.md).
 - La versión del firmware que tiene tu placa sale al pie de la página de ajustes.
 
@@ -77,6 +80,8 @@ La primera vez (o cuando quieras cambiar algo) el medidor entra en **modo ajuste
    - **Límites** en mg/dL: baja urgente, baja, fin del rango objetivo y alta
    - **Noche y brillo**: horas de noche y brillo de día y de noche
    - **Diseño** de pantalla y **diseño de noche** (cualquiera de los 16)
+   - **Periodo de la gráfica**: últimas 3, 6, 9, 12, 15, 18, 21 o 24 horas. La media, el mínimo, el máximo y el % en rango de los diseños usan el mismo periodo.
+   - **Tarjeta SD**: si hay tarjeta y cuántas lecturas tiene guardadas
    - **Batería**: tensión y estado actuales, y si se muestra o no el icono
    - **Avanzado**: versión de LibreLinkUp (cámbiala solo si sale "Error 403")
 
@@ -96,19 +101,19 @@ Todo se guarda en la memoria de la placa y no se pierde al desenchufarla. Si dej
 
 | | Nombre | Qué muestra |
 |---|---|---|
-| 0 | Original | Número grande de 7 segmentos, flecha y gráfica pequeña de 3 h |
-| A | Anillo | Arco de colores con la glucosa, cambio en 5 min y mínimo–máximo de 3 h |
+| 0 | Original | Número grande de 7 segmentos, flecha y gráfica pequeña |
+| A | Anillo | Arco de colores con la glucosa, cambio en 5 min y mínimo–máximo del periodo |
 | B | Fondo de color | Toda la pantalla del color del estado (verde, amarillo, rojo...) |
-| C | Gráfica grande | Gráfica de 3 h a toda pantalla con zonas de colores |
+| C | Gráfica grande | Gráfica a toda pantalla con zonas de colores |
 | D | Velocímetro | Aguja sobre una esfera de 40 a 400 mg/dL |
-| E | Panel de datos | % en rango, cambio en 5 min, media, mínimo y máximo de 3 h |
+| E | Panel de datos | % en rango, cambio en 5 min, media, mínimo y máximo del periodo |
 | F | Noche | Número tenue en ámbar, para no molestar a oscuras |
 | G | Termómetro | Columna que sube con la glucosa, con las marcas de los límites |
 | H | Reloj | La hora en grande y la glucosa debajo |
 | I | Semáforo | Rojo, verde o amarillo según el estado, con el número debajo |
-| J | Matriz LED | Número de puntos tipo panel LED y gráfica de 3 h |
+| J | Matriz LED | Número de puntos tipo panel LED y gráfica del periodo |
 | K | Reloj de agujas | Reloj analógico con el aro del color del estado y la glucosa al lado |
-| L | Barras | Glucosa arriba y barras de las últimas 3 h con las líneas de los límites |
+| L | Barras | Glucosa arriba y barras del periodo con las líneas de los límites |
 | M | Terminal retro | Estilo pantalla de ordenador antiguo: tendencia, cambio, % en rango y mín/máx |
 | N | Cara | Una cara que cambia según el estado, con el número al lado |
 | O | Neón | Número tipo tubo de neón y la curva de las últimas horas |
@@ -120,6 +125,18 @@ Todo se guarda en la memoria de la placa y no se pierde al desenchufarla. Si dej
 ![Diseños L, M, N y O](docs/img/12-disenos-L-O.png)
 
 En ajustes puedes elegir un **diseño de noche** distinto (cualquiera de los 16): en las horas de noche cambia solo a ese. La luz baja sola de noche con todos los diseños.
+
+Todas las gráficas enseñan el periodo que elijas en ajustes (de 3 a 24 horas). Si el aparato estuvo apagado o sin WiFi más de 20 minutos, la gráfica deja ese hueco en blanco.
+
+### Tarjeta microSD (opcional)
+
+Las dos placas tienen una ranura para tarjeta microSD. Si pones una, la gráfica **no se pierde** al apagar o reiniciar:
+
+- Cada lectura se guarda en la carpeta **`glucosa`** de la tarjeta, un archivo por día (`2026-12-04.csv`) con tres columnas separadas por punto y coma: `unix;fecha_hora;mg_dl`. Se abre con Excel.
+- Al encender, el medidor lee los dos últimos días y redibuja la gráfica de las últimas 24 horas.
+- Usa una tarjeta de hasta 32 GB formateada en **FAT32**. Ocupa unos 50 KB al día, así que cabe muchos años.
+- Sin tarjeta funciona igual, pero la gráfica empieza de cero cada vez que se enciende. Si la pones con el aparato encendido, la detecta en 5 minutos.
+- Más detalles (cómo formatearla, qué guarda) en la [guía, paso 6.1](docs/GUIA-MONTAJE.md#61-tarjeta-microsd-opcional).
 
 ### Batería
 
@@ -157,6 +174,8 @@ De noche baja el brillo, el LED se apaga si todo va bien y no suenan los avisos 
 | "Error 403: sube LLU_VERSION" | Pon en ajustes la versión actual de la app LibreLinkUp. |
 | "Sin conexion: acepta invitacion" | Acepta la invitación y las condiciones en la app LibreLinkUp. |
 | Hora equivocada | El firmware usa la hora de España peninsular (con horario de verano). |
+| Toques falsos o entra solo en ajustes (2,8") | Actualiza a la 1.6.0 o posterior, que corrige el táctil de esa placa. |
+| "No hay tarjeta" en ajustes | Usa una microSD de hasta 32 GB en FAT32 y apaga y enciende la placa. |
 | Cuenta de otro país | El medidor empieza por el servidor europeo de LibreView y cambia solo al de tu región. |
 
 ## Privacidad

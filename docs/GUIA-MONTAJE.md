@@ -34,6 +34,7 @@ El medidor no se conecta al sensor. Lee el último dato de la nube de Abbott a t
 | 1 | Placa **ESP32-32E de 2,8"** (LCDwiki **E32R28T**) **o de 4,0"** (LCDwiki **E32R40T** / Freenove **FNK0103**) | La de 2,8" se compra como "2.8 inch ESP32-32E display" o "Cheap Yellow Display 2.8". La de 4,0" pone por detrás "4.0\" LCD Display ESP32-32E 320x480". Las dos valen; solo cambia el firmware. |
 | 1 | Cable USB de **datos** | Del conector que traiga tu placa. Ojo: algunos cables solo cargan. |
 | 1 | Cargador de móvil de 5 V / 1 A | Para dejarlo enchufado en casa. |
+| 1 | Tarjeta microSD de hasta 32 GB (opcional) | Para guardar las lecturas y no perder la gráfica al apagarlo. Ver paso 6.1. |
 | 1 | Altavoz pequeño de 8 Ω, 0,5–1 W (opcional) | Con conector de 2 pines de 1,25 mm para el puerto `SPEAK`. Muchas placas lo traen en la caja. |
 | 1 | Ordenador con Windows (desde 7), Mac o Linux | Solo para cargar el firmware. |
 | — | Tu móvil con **LibreLink** y el sensor Libre 2 funcionando | |
@@ -126,7 +127,7 @@ El cargador apunta cada carga (fecha, versión, MAC de la placa y SHA-256) en el
 python cargador_glucosa.py --listar-puertos
 python cargador_glucosa.py --placa 4.0 --solo-verificar
 python cargador_glucosa.py --placa 4.0 --puerto COM3
-python cargador_glucosa.py --placa 2.8 --puerto COM3 --archivo ..\firmware\medidor-glucosa-v1.5.0-placa28.fw
+python cargador_glucosa.py --placa 2.8 --puerto COM3 --archivo ..\firmware\medidor-glucosa-v1.6.0-placa28.fw
 ```
 
 `--placa` es `2.8` o `4.0`. Sin `--archivo`, usa el firmware más nuevo para esa placa. Otras opciones: `--sha256 CODIGO` para comprobar contra un SHA-256 concreto, `--baudios 115200` si la carga falla y `--borrar-ajustes`.
@@ -166,6 +167,7 @@ Con la placa encendida en modo ajustes verás esto (el LED se pone morado):
    | Límites | Baja urgente, baja, fin del objetivo y alta, en mg/dL. Por defecto 55, 70, 180 y 250. |
    | Noche y brillo | Horas en las que baja el brillo y no pita por "alta" ni "sin datos". |
    | Diseño y diseño de noche | Cómo quieres ver la pantalla de día y de noche (ver paso 7). |
+   | Periodo de la gráfica | Cuántas horas enseña la gráfica: 3, 6, 9, 12, 15, 18, 21 o 24. |
    | Versión de LibreLinkUp | Déjala como está salvo que la pantalla diga "Error 403". |
 
 4. Pulsa **Guardar y reiniciar**. La placa se conecta a tu WiFi y en uno o dos minutos aparece tu glucosa.
@@ -176,9 +178,45 @@ Si te equivocas, mantén pulsada la pantalla 3 segundos para volver a esta pági
 
 ## Paso 6 · Colocarlo en casa
 
+- **Opcional, recomendado:** mete una tarjeta microSD (ver [6.1](#61-tarjeta-microsd-opcional)) para que la gráfica no se pierda al apagarlo.
 - Enchúfalo con el cargador de móvil en un sitio visible: salón, cocina o mesilla.
 - Comprueba que llega bien el WiFi en ese sitio. Si la pantalla dice "Sin WiFi" a menudo, acércalo al router.
-- Para una caja, busca en Thingiverse o Printables una carcasa para "ESP32 2.8 Cheap Yellow Display". Deja libre el agujero del altavoz y el acceso al USB.
+- Para una caja, busca en Thingiverse o Printables una carcasa para "ESP32 2.8 Cheap Yellow Display" (o "4.0" si tienes la grande). Deja libre la ranura de la microSD si la usas. Deja libre el agujero del altavoz y el acceso al USB.
+
+
+### 6.1 Tarjeta microSD (opcional)
+
+Desde la versión **1.6.0** el medidor puede guardar cada lectura en una tarjeta microSD. Así, si se va la luz o lo desenchufas, al encenderlo otra vez **vuelve a pintar la gráfica de las últimas 24 horas** en vez de empezar vacía. Sin tarjeta funciona igual que siempre.
+
+**Qué tarjeta usar**
+
+- microSD de **hasta 32 GB** (las SDHC normales). Las de 64 GB o más vienen en exFAT y no valen salvo que las formatees en FAT32.
+- Formateada en **FAT32**. En Windows: clic derecho en la tarjeta → *Formatear* → *Sistema de archivos: FAT32*. Ojo, se borra todo lo que tenga.
+- Gasta muy poco: unos 50 KB al día, así que una tarjeta de 1 GB ya da para años.
+
+**Cómo ponerla**
+
+1. Desenchufa la placa.
+2. Mete la tarjeta en la ranura **microSD** de la parte de atrás, con los contactos hacia la placa, hasta que haga clic.
+3. Enchufa la placa. Si la pones con el aparato encendido, la detecta sola en unos 5 minutos.
+
+Para comprobar que la ve, entra en ajustes (mantén pulsada la pantalla 3 segundos). En el apartado **Tarjeta SD** debe poner *"Tarjeta lista"* y cuántas lecturas tiene de las últimas 24 horas.
+
+**Qué guarda**
+
+En la tarjeta aparece una carpeta **`glucosa`** con un archivo por día, por ejemplo `glucosa/2026-12-05.csv`:
+
+```
+unix;fecha_hora;mg_dl
+1796505720;2026-12-05 22:22:00;108
+1796505780;2026-12-05 22:23:00;110
+```
+
+Se abre con Excel o LibreOffice (separador punto y coma). La hora es la de España peninsular. Los archivos no se borran solos: si algún día quieres liberar espacio, borra los días antiguos desde el ordenador.
+
+**Periodo de la gráfica**
+
+En ajustes, **Periodo de la gráfica**, eliges cuánto tiempo enseñan las gráficas: 3, 6, 9, 12, 15, 18, 21 o 24 horas. La media, el mínimo, el máximo y el % en rango de los diseños se calculan sobre ese mismo periodo. Para ver más de unas horas nada más encender, hace falta la tarjeta: sin ella la gráfica se va llenando poco a poco desde que arranca.
 
 ---
 
@@ -238,6 +276,10 @@ Las bajas suenan siempre, también de noche.
 | "SIN WIFI" | Comprueba que la red es de 2,4 GHz y que la clave es correcta (modo ajustes). |
 | Hora mal | El firmware usa la hora de España peninsular (con cambio de verano). |
 | El dato se queda viejo | Mira si tu móvil con LibreLink tiene internet y el sensor está conectado. |
+| En ajustes pone "No hay tarjeta" | Comprueba que es de 32 GB o menos y está en FAT32, y que entra hasta el fondo. Apaga y enciende la placa. |
+| La gráfica empieza vacía al encender | Sin tarjeta SD es normal. Con tarjeta, mira el apartado Tarjeta SD de los ajustes. |
+| La gráfica tiene un hueco | El aparato estuvo apagado o sin WiFi más de 20 minutos. |
+| Toques falsos o entra solo en ajustes (placa de 2,8") | Actualiza a la 1.6.0 o posterior, que corrige el táctil de esa placa. |
 
 ---
 
