@@ -1,2 +1,2 @@
-a378964972de49aa6cb5b0407b26d0f844ff1dc1dcb310646fde2de23974fe60  medidor-glucosa-v1.5.0-placa40.fw
-349c0d737e170f044cd420dee76ad217ce0e570b7e246cc6a3001b01decd4f9e  medidor-glucosa-v1.5.0-placa28.fw
+acc85aa8caa68aeae62a6ac6fe722bcefa384737bcb684339ae55935204eaf71  medidor-glucosa-v1.6.0-placa40.fw
+3caaf566fbff05d1effbe877b155ed5fbc5057c003d76634be6dfd1f00544c48  medidor-glucosa-v1.6.0-placa28.fw
