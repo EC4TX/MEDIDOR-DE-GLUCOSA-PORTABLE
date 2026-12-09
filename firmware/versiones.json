@@ -1,19 +1,45 @@
 {
   "producto": "medidor-glucosa",
   "formato": 2,
-  "ultima": "1.6.0",
+  "ultima": "1.8.0",
   "versiones": [
     {
-      "version": "1.6.0",
-      "fecha": "2026-12-05",
-      "notas": "Periodo de gráfica 3-24 h y guardado en SD_28",
+      "version": "1.8.0",
+      "fecha": "2026-12-09",
+      "notas": "Actualización por WIFI,placa 40",
       "archivos": [
         {
           "placa": "2.8",
           "nombre_placa": "ESP32-32E 2,8\" (E32R28T)",
-          "archivo": "medidor-glucosa-v1.6.0-placa28.fw",
-          "sha256": "3caaf566fbff05d1effbe877b155ed5fbc5057c003d76634be6dfd1f00544c48"
+          "archivo": "medidor-glucosa-v1.8.0-placa28.fw",
+          "sha256": "d4b10c5ed1312313438ae4fcfc868eec34a129e242d733118faf696dc90ef7f4"
         },
+        {
+          "placa": "4.0",
+          "nombre_placa": "ESP32-32E 4,0\" (E32R40T / Freenove FNK0103)",
+          "archivo": "medidor-glucosa-v1.8.0-placa40.fw",
+          "sha256": "fd5c1ccbddb5cc70f48cee912c5897b5e4555329441b4307f88345d4b8fc67d6"
+        }
+      ]
+    },
+    {
+      "version": "1.7.0",
+      "fecha": "2026-12-09",
+      "notas": "Nuevas Escenas",
+      "archivos": [
+        {
+          "placa": "4.0",
+          "nombre_placa": "ESP32-32E 4,0\" (E32R40T / Freenove FNK0103)",
+          "archivo": "medidor-glucosa-v1.7.0-placa40.fw",
+          "sha256": "a21546cb993b0483ea5d306c7167755b97b32dc4a75f91cd2f62f6bb40af75ff"
+        }
+      ]
+    },
+    {
+      "version": "1.6.0",
+      "fecha": "2026-12-05",
+      "notas": "Se añade grabación en SD",
+      "archivos": [
         {
           "placa": "4.0",
           "nombre_placa": "ESP32-32E 4,0\" (E32R40T / Freenove FNK0103)",
