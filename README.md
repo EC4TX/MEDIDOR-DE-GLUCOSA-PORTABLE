@@ -21,8 +21,8 @@ El ESP32 entra en LibreLinkUp con una **cuenta seguidora** (no la tuya principal
 
 | Pieza | Detalle |
 |---|---|
-| Placa (una de estas dos) | **2,8"**: ESP32-32E 240×320 (LCDwiki **E32R28T**), ILI9341.<br>**4,0"**: ESP32-32E 320×480 (LCDwiki **E32R40T**, también vendida como **Freenove FNK0103**), ST7796.<br>Las dos traen táctil resistivo XPT2046, LED RGB y salida de altavoz. Son placas tipo "Cheap Yellow Display" (CYD). |
-| Altavoz (opcional) | Pequeño altavoz de 8 Ω en el conector `SPEAK` |
+| Placa (una de estas dos) | **2,8"**: ESP32-32E 240×320 (LCDwiki **E32R28T**), ILI9341.<br>**4,0"**: ESP32-32E 320×480 (LCDwiki **E32R40T**, también vendida como **Freenove FNK0103**), ST7796.<br>Las dos traen táctil resistivo XPT2046, LED RGB y salida de altavoz. Son placas tipo "Cheap Yellow Display" (CYD). https://www.amazon.es/dp/B0FFZ599FJ?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1   https://www.amazon.es/dp/B0FP4XFW6X?ref_=ppx_hzsearch_conn_dt_b_fed_asin_title_1|
+| Altavoz (opcional) | Pequeño altavoz de 8 Ω en el conector `SPEAK`  https://www.amazon.es/dp/B0GD1GNGTX?ref_=ppx_hzsearch_conn_dt_b_fed_asin_title_1 |
 | microSD (opcional) | Hasta 32 GB, en FAT32. Guarda las lecturas para no perder la gráfica al apagar. |
 | Alimentación | Cable USB de datos y cargador de móvil de 5 V |
 
